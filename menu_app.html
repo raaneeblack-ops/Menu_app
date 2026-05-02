@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+
+    .menubar {
+      background: #333;
+      padding: 8px;
+      position: relative;
+    }
+
+    .menu-btn {
+      background: #555;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      background: white;
+      border: 1px solid #ccc;
+      min-width: 180px;
+      z-index: 10;
+    }
+
+    .dropdown.show { display: block; }
+
+    .dropdown button {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      background: white;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .dropdown button:hover { background: #eee; }
+
+    .content { padding: 20px; }
+
+    textarea { width: 400px; height: 150px; font-size: 14px; }
+  </style>
+</head>
+<body id="mainBody">
+
+  <div class="menubar">
+    <button class="menu-btn" onclick="toggleMenu()">Menu ▾</button>
+    <div class="dropdown" id="dropdown">
+      <button onclick="showDateTime()">1. Date &amp; Time</button>
+      <button onclick="saveToFile()">2. Save to log.txt</button>
+      <button onclick="changeGreen()">3. Random Green</button>
+      <button onclick="exitApp()">4. Exit</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <textarea id="textBox" placeholder="Output appears here..."></textarea>
+  </div>
+
+  <script>
+    const greenHue = Math.floor(Math.random() * 71) + 90;
+    const sessionGreen = `hsl(${greenHue}, 60%, 80%)`;
+
+    function toggleMenu() {
+      document.getElementById('dropdown').classList.toggle('show');
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.matches('.menu-btn'))
+        document.getElementById('dropdown').classList.remove('show');
+    };
+
+    function showDateTime() {
+      document.getElementById('textBox').value += new Date().toLocaleString() + '\n';
+    }
+
+    function saveToFile() {
+      const text = document.getElementById('textBox').value;
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'log.txt';
+      a.click();
+    }
+
+    function changeGreen() {
+      document.getElementById('mainBody').style.backgroundColor = sessionGreen;
+    }
+
+    function exitApp() {
+      if (confirm('Exit?'))
+        document.body.innerHTML = '<p style="padding:20px;">Application closed.</p>';
+    }
+  </script>
+</body>
+</html>
